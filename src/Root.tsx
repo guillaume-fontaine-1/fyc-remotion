@@ -3,6 +3,7 @@ import { Composition } from "remotion";
 import { HelloWorld, myCompSchema } from "./HelloWorld";
 import { Logo, myCompSchema2 } from "./HelloWorld/Logo";
 import {MainVideo} from "./Seq1-1/MainVideo";
+import {MicroservicesPrinciplesVideo} from "./MicroservicesPrinciplesVideo";
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -47,6 +48,16 @@ export const RemotionRoot: React.FC = () => {
         <Composition
             id="DuMonolitheAuxMicroservices"
             component={MainVideo}
+            durationInFrames={2980} // ~5 minutes à 30 fps (à ajuster)
+            fps={30}
+            width={1920}
+            height={1080}
+        />
+
+
+        <Composition
+            id="MicroservicesPrincipes"
+            component={MicroservicesPrinciplesVideo}
             durationInFrames={2980} // ~5 minutes à 30 fps (à ajuster)
             fps={30}
             width={1920}

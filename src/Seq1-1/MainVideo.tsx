@@ -13,12 +13,12 @@ import {Outro} from './scenes/Outro';
 export const MainVideo: React.FC = () => {
     // timings approximatifs (à ajuster après enregistrement)
     const introDuration = 250;
-    const monolithDuration = 1050;
-    const scalabilityDuration = 450;
-    const transitionDuration = 150;
-    const microservicesDuration = 600;
-    const netflixDuration = 300;
-    const outroDuration = 180;
+    const monolithDuration = 950;
+    const scalabilityDuration = 500;
+    const transitionDuration = 520;
+    const microservicesDuration = 980;
+    const netflixDuration = 400;
+    const outroDuration = 600;
 
     return (
         <div
@@ -85,7 +85,7 @@ export const MainVideo: React.FC = () => {
                 <Outro />
             </Sequence>
 
-            <Html5Audio src={staticFile("microservices_clone3.wav")} />
+            <Html5Audio src={staticFile("Seq1-1.mp3")} />
 
             {/*
             Overlay global des sous-titres

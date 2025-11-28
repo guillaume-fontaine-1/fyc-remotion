@@ -94,17 +94,6 @@ export const Outro: React.FC = () => {
                 <Badge label="Agilité" />
             </div>
 
-            <p
-                style={{
-                    marginTop: 40,
-                    fontSize: 18,
-                    opacity: badgeOpacity * 0.9,
-                }}
-            >
-                Si tu veux aller plus loin, tu peux maintenant explorer des sujets comme
-                le découpage par domaines, la communication entre microservices ou la
-                mise en place d’une plateforme de déploiement continu.
-            </p>
         </div>
     );
 };

@@ -6,7 +6,7 @@ import {NetworkSvg} from '../assets/NetworkSvg';
 export const TransitionScene: React.FC = () => {
     const frame = useCurrentFrame();
 
-    const splitProgress = interpolate(frame, [0, 90], [0, 1], {
+    const splitProgress = interpolate(frame, [460, 480], [0, 1], {
         extrapolateLeft: 'clamp',
         extrapolateRight: 'clamp',
     });
@@ -23,6 +23,7 @@ export const TransitionScene: React.FC = () => {
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontFamily: 'system-ui, sans-serif',
+                scale: 2,
             }}
         >
             <div

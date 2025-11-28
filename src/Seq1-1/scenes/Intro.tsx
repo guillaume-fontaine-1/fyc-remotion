@@ -14,46 +14,22 @@ export const Intro: React.FC = () => {
     });
 
     return (
-        <div
-            style={{
-                flex: 1,
-                background: 'radial-gradient(circle at top, #0ea5e9 0, #020617 60%)',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'white',
-                fontFamily: 'system-ui, sans-serif',
-            }}
-        >
+        <div className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_top,#0ea5e9_0,#020617_60%)] font-sans text-white">
             <h1
-                style={{
-                    fontSize: 72,
-                    fontWeight: 800,
-                    letterSpacing: 2,
-                    margin: 0,
-                    opacity: titleOpacity,
-                }}
+                className="m-0 text-5xl font-extrabold tracking-[0.15em] md:text-7xl"
+                style={{opacity: titleOpacity}}
             >
                 Du monolithe
             </h1>
             <h1
-                style={{
-                    fontSize: 72,
-                    fontWeight: 800,
-                    letterSpacing: 2,
-                    margin: 0,
-                    opacity: titleOpacity,
-                }}
+                className="m-0 text-5xl font-extrabold tracking-[0.15em] md:text-7xl"
+                style={{opacity: titleOpacity}}
             >
                 aux microservices
             </h1>
             <p
-                style={{
-                    marginTop: 32,
-                    fontSize: 28,
-                    opacity: subtitleOpacity,
-                }}
+                className="mt-8 max-w-2xl text-center text-xl md:text-2xl"
+                style={{opacity: subtitleOpacity}}
             >
                 Comprendre l’évolution de l’architecture des applications modernes
             </p>

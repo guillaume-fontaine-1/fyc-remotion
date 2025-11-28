@@ -12,15 +12,41 @@ export const Microservices: React.FC = () => {
     });
 
     // Séquences internes très simples
-    const highlightScale = interpolate(frame, [60, 120], [1, 1.2], {
+    const scalePanier = interpolate(frame, [60, 120], [1, 1.2], {
         extrapolateLeft: 'clamp',
         extrapolateRight: 'clamp',
     });
-    const highlightAgility = interpolate(frame, [130, 190], [1, 1.2], {
+    const scaleRecherche = interpolate(frame, [130, 190], [1, 1.2], {
         extrapolateLeft: 'clamp',
         extrapolateRight: 'clamp',
     });
-    const highlightResilience = interpolate(frame, [200, 260], [1, 1.2], {
+    const scalePaiement = interpolate(frame, [200, 260], [1, 1.2], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+    });
+
+    const scaleCatalogue = interpolate(frame, [270, 330], [1, 1.2], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+    });
+    const scaleNotifications = interpolate(frame, [340, 400], [1, 1.2], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+    });
+    const scaleReco = interpolate(frame, [410, 470], [1, 1.2], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+    });
+
+    const highlightScale = interpolate(frame, [540, 560], [1, 1.2], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+    });
+    const highlightAgility = interpolate(frame, [670, 690], [1, 1.2], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+    });
+    const highlightResilience = interpolate(frame, [810, 830], [1, 1.2], {
         extrapolateLeft: 'clamp',
         extrapolateRight: 'clamp',
     });
@@ -38,6 +64,11 @@ export const Microservices: React.FC = () => {
                 gap: 32,
             }}
         >
+
+            {/* Titre centré en haut */}
+            <h1 className="absolute top-16  text-6xl font-bold">
+                Microservices
+            </h1>
             <div
                 style={{
                     display: 'flex',
@@ -47,21 +78,7 @@ export const Microservices: React.FC = () => {
                     transform: `translateY(${(1 - appear) * 40}px)`,
                 }}
             >
-                <div style={{maxWidth: 520}}>
-                    <h2 style={{fontSize: 40, marginBottom: 16}}>
-                        Du bloc unique aux microservices
-                    </h2>
-                    <p style={{fontSize: 22, lineHeight: 1.5}}>
-                        Un microservice, c’est une petite application autonome qui gère un
-                        seul domaine fonctionnel. Chaque microservice peut être développé,
-                        testé et déployé indépendamment des autres.
-                    </p>
-                    <p style={{fontSize: 22, lineHeight: 1.5, marginTop: 12}}>
-                        Ce modèle permet aux équipes d’aller beaucoup plus vite, avec
-                        moins de risques, et de faire évoluer chaque partie du système à
-                        son propre rythme.
-                    </p>
-                </div>
+
 
                 <div
                     style={{
@@ -72,6 +89,7 @@ export const Microservices: React.FC = () => {
                 >
                     <NetworkSvg width={420} height={260} />
                 </div>
+
             </div>
 
             {/* Grille de microservices */}
@@ -88,7 +106,7 @@ export const Microservices: React.FC = () => {
                     style={{
                         display: 'flex',
                         justifyContent: 'center',
-                        transform: `scale(${highlightScale})`,
+                        transform: `scale(${scalePanier})`,
                         transition: 'transform 0.2s',
                     }}
                 >
@@ -98,7 +116,7 @@ export const Microservices: React.FC = () => {
                     style={{
                         display: 'flex',
                         justifyContent: 'center',
-                        transform: `scale(${highlightAgility})`,
+                        transform: `scale(${scaleRecherche})`,
                         transition: 'transform 0.2s',
                     }}
                 >
@@ -108,19 +126,25 @@ export const Microservices: React.FC = () => {
                     style={{
                         display: 'flex',
                         justifyContent: 'center',
-                        transform: `scale(${highlightResilience})`,
+                        transform: `scale(${scalePaiement})`,
                         transition: 'transform 0.2s',
                     }}
                 >
                     <MicroserviceSvg label="Paiement" />
                 </div>
-                <div style={{display: 'flex', justifyContent: 'center'}}>
+                <div style={{display: 'flex', justifyContent: 'center',
+                    transform: `scale(${scaleCatalogue})`,
+                    transition: 'transform 0.2s',}}>
                     <MicroserviceSvg label="Catalogue" />
                 </div>
-                <div style={{display: 'flex', justifyContent: 'center'}}>
+                <div style={{display: 'flex', justifyContent: 'center',
+                    transform: `scale(${scaleNotifications})`,
+                    transition: 'transform 0.2s',}}>
                     <MicroserviceSvg label="Notifications" />
                 </div>
-                <div style={{display: 'flex', justifyContent: 'center'}}>
+                <div style={{display: 'flex', justifyContent: 'center',
+                    transform: `scale(${scaleReco})`,
+                    transition: 'transform 0.2s',}}>
                     <MicroserviceSvg label="Recommandations" />
                 </div>
             </div>

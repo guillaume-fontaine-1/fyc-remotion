@@ -1,5 +1,5 @@
 // src/scenes/Monolith.tsx
-import {useCurrentFrame, interpolate} from 'remotion';
+import {useCurrentFrame, interpolate, Img, staticFile} from 'remotion';
 import {MonolithSvg} from '../assets/MonolithSvg';
 
 export const Monolith: React.FC = () => {
@@ -10,45 +10,82 @@ export const Monolith: React.FC = () => {
         extrapolateRight: 'clamp',
     });
 
-    const shake =
-        frame > 120
-            ? Math.sin(frame * 0.5) * 4 // vibration quand on parle des limites
-            : 0;
+    const scale = interpolate(
+        frame,
+        [500, 510],
+        [1.5, 2], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+    });
+
+    const shiny = interpolate(
+        frame,
+        [160, 161, 190, 191, 220, 221, 250, 251, 290, 291],
+        [0, 1, 1, 2, 2, 3, 3, 4, 4, 0], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+        });
+
+    const translate = interpolate(
+        frame,
+        [800, 850, 851, 900],
+        [0, 1000, -1000, 0], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+        });
+
+    const atlas = interpolate(
+        frame,
+        [580, 581],
+        [0, 1], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp'
+        }
+    )
+
+    const carte = interpolate(
+        frame,
+        [680, 681],
+        [0, 1], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp'
+        }
+    )
+
 
     return (
-        <div
-            style={{
-                flex: 1,
-                backgroundColor: '#020617',
-                color: '#e5e7eb',
-                fontFamily: 'system-ui, sans-serif',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-around',
-                padding: '0 80px',
-            }}
-        >
-            <div
-                style={{
-                    transform: `translateX(${shake}px)`,
-                    opacity,
-                }}
-            >
-                <MonolithSvg width={500} height={360} />
+        <div className="relative h-screen w-screen bg-slate-950 text-slate-100 font-sans">
+
+            {/* Titre centré en haut */}
+            <h1 className="absolute top-16 left-1/2 -translate-x-1/2 text-6xl font-bold">
+                Monolithe
+            </h1>
+
+
+            <div className="absolute top-1/2 left-16 -translate-y-1/2">
+                <Img
+                    style={{opacity: atlas}}
+                    src={staticFile("atlas.JPG")}/>
+            </div>
+            {/* Contenu centré */}
+            <div className="flex items-center justify-center h-full w-full">
+                <div
+                    style={{
+                        transform: `translateY(${translate}px) scale(${scale})`,
+                        opacity,
+                    }}
+                >
+                    <MonolithSvg width={500} height={360} shiny={shiny} />
+                </div>
+
+            </div>
+            <div className="absolute top-1/2 -right-13 -translate-y-1/2">
+                <Img
+                    style={{opacity: carte}}
+                    src={staticFile("chateau-carte.jpg")}/>
             </div>
 
-            <div style={{maxWidth: 540, opacity}}>
-                <h2 style={{fontSize: 40, marginBottom: 16}}>Le monolithe</h2>
-                <p style={{fontSize: 22, lineHeight: 1.5, marginBottom: 12}}>
-                    Pendant longtemps, les applications étaient conçues sous forme de monolithes.
-                    Tout était regroupé dans un seul bloc&nbsp;: interface, logique métier,
-                    accès aux données.
-                </p>
-                <p style={{fontSize: 22, lineHeight: 1.5}}>
-                    C’est simple à démarrer… mais rapidement difficile à maintenir et à faire
-                    évoluer.
-                </p>
-            </div>
+
         </div>
     );
 };
